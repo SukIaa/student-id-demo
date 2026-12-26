@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student ID</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #fafafa;
+      font: 16px Arial, sans-serif;
+      color: #15182b;
+    }
+
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      padding: 0 18px;
+      background: #fafafa;
+    }
+
+    header {
+      height: 65px;
+      border-bottom: 3px solid #8da6d5;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    footer {
+      position: relative;
+      height: 52px;
+      border-top: 2px solid #8da6d5;
+      padding: 0 22px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 24px;
+      height: 24px;
+      border: 0;
+      padding: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      background: #b7c1d5;
+      cursor: pointer;
+    }
+
+    img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    img[hidden] {
+      display: none;
+    }
+
+    #hint {
+      color: #46516a;
+    }
+
+    #clock {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: pre;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #171717;
+    }
+
+    svg {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button aria-label="Menu" onclick="document.getElementById('upload').click()">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path d="M2 6h20M2 12h20M2 18h20"></path>
+      </svg>
+    </button>
+    <span>Student ID</span>
+    <span style="width:24px"></span>
+  </header>
+
+  <main onclick="document.getElementById('upload').click()">
+    <span id="hint">Tap to upload an image</span>
+    <img alt="Uploaded preview" hidden id="preview">
+  </main>
+
+  <input accept="image/*" hidden id="upload" type="file">
+
+  <footer>
+    <button aria-label="Toggle fullscreen" title="Toggle fullscreen" onclick="toggleFullscreen()">
+      <svg fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65-2-3.46-2.49 1a7.3 7.3 0 0 0-1.69-.98L15 3h-4l-.35 2.93c-.61.24-1.17.57-1.69.98l-2.49-1-2 3.46 2.11 1.65a6.4 6.4 0 0 0 0 1.96l-2.11 1.65 2 3.46 2.49-1c.52.41 1.08.74 1.69.98L11 21h4l.35-2.93c.61-.24 1.17-.57 1.69-.98l2.49 1 2-3.46z" transform="translate(-1 -1) scale(1.08)"></path>
+        <circle cx="13.04" cy="11.96" fill="#fafafa" r="3.4"></circle>
+      </svg>
+    </button>
+    <span id="clock"></span>
+    <button aria-label="Information" onclick="alert('Design prototype only. Not a valid student credential.')">
+      <svg fill="none" stroke="#171717" stroke-width="2.4" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M12 11v6"></path>
+        <circle cx="12" cy="7" fill="#171717" r="1" stroke="none"></circle>
+      </svg>
+    </button>
+  </footer>
+
+  <script>
+    const upload = document.getElementById('upload');
+    const preview = document.getElementById('preview');
+    let url;
+
+    upload.onchange = () => {
+      if (!upload.files[0]) return;
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(upload.files[0]);
+      preview.src = url;
+      preview.hidden = false;
+      document.getElementById('hint').hidden = true;
+    };
+
+    function tick() {
+      const d = new Date();
+      document.getElementById('clock').textContent =
+        d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() +
+        '    ' + d.toLocaleTimeString('en-GB', { hour12: false });
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    async function toggleFullscreen() {
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        } else if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        } else {
+          alert('Fullscreen is not supported by this browser.');
+        }
+      } catch (error) {
+        alert('Fullscreen is unavailable in this browser.');
+      }
+    }
+  </script>
+</body>
+</html>
